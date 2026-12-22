@@ -22,15 +22,4 @@ class RealFilesystem extends Filesystem {
   def readLines(path: Path): List[String] = {
     Files.readAllLines(path).asScala.toList
   }
-  
-  def extractor(path: Path): List[Measurements] = {
-    val lines = readLines(path)
-    val measurements = lines.map { line =>
-      val parts = line.split(",")
-      Measurements(parts(0).trim.toDouble, parts(1).trim.toDouble)
-    }
-    measurements
-  }
-  
-  
 }
