@@ -5,11 +5,13 @@ import java.nio.file.Path
 @main
 def main(): Unit = {
   val fs = new RealFilesystem()
-  val path = Path.of("examples/test.csv")
+  val path = Path.of("examples/mixed_with_errors.csv")
   val lines = fs.readLines(path)
-  val measurements = CsvParser.parse(lines)
-  measurements.map { measurement =>
-    print(s"X: ${measurement.xUnit}, Y: ${measurement.yUnit}\n")
+  val (measurements, errors) = CsvParser.parse(lines)
+
+  measurements.foreach { case Measurements(x, y) =>
+    println(s"x: $x, y: $y")
   }
-  print("\n")
+  errors.foreach(println)
 }
+
