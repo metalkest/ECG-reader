@@ -1,2 +1,2 @@
 package fs
-case class Measurements(xUnit: Double, yUnit: Double) 
+case class Measurements(xUnit: Double, yUnit: Double)

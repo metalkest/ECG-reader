@@ -4,7 +4,6 @@ import java.nio.file.Path
 import java.nio.file.Files
 import scala.jdk.CollectionConverters.*
 
-
 trait Filesystem {
   def isFile(path: Path): Boolean
   def isDirectory(path: Path): Boolean
